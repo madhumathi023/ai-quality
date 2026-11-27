@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Prompt Quality Checker</title>
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External JavaScript file -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <span>Prompt<span class="brand-highlight">Check</span></span>
+        </div>
+
+        <div class="header-badge">
+            <span class="status-dot"></span>
+            Offline &amp; Ready
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-label">PROMPT ENGINEERING TOOL</div>
+
+            <h1>
+                Make your prompts<br>
+                <span>more powerful.</span>
+            </h1>
+
+            <p>
+                Check your AI prompt, discover missing components,
+                and learn how to write better instructions.
+            </p>
+        </section>
+
+        <!-- Main two-column application -->
+        <section class="workspace">
+
+            <!-- Left side: Prompt input -->
+            <div class="card input-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Write your prompt</h2>
+                        <p>Enter or paste your AI prompt below.</p>
+                    </div>
+
+                    <span class="step-label">01</span>
+                </div>
+
+                <label for="promptInput" class="input-label">
+                    YOUR PROMPT
+                </label>
+
+                <textarea
+                    id="promptInput"
+                    placeholder="Example: Act as a professional teacher. Explain computer networks to first-year college students using simple English. Include three important uses and present the answer in bullet points..."
+                    spellcheck="true"
+                ></textarea>
+
+                <div class="input-footer">
+                    <span id="wordCount">0 words</span>
+                    <span>Max score: 100</span>
+                </div>
+
+                <div class="button-group">
+                    <button id="checkBtn" class="btn btn-primary">
+                        <span>Check Prompt</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+
+                    <button id="sampleBtn" class="btn btn-secondary">
+                        Load Sample
+                    </button>
+
+                    <button id="clearBtn" class="btn btn-clear">
+                        Clear
+                    </button>
+                </div>
+
+                <div id="errorMessage" class="error-message" role="alert">
+                    Please enter a prompt before checking.
+                </div>
+
+                <div class="input-tip">
+                    <span class="tip-icon">✦</span>
+                    Tip: A clear role and task help AI understand
+                    what you want.
+                </div>
+
+            </div>
+
+            <!-- Right side: Analysis results -->
+            <div class="card result-card" id="resultCard">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Prompt analysis</h2>
+                        <p>Your prompt quality report.</p>
+                    </div>
+
+                    <span class="step-label">02</span>
+                </div>
+
+                <!-- Initial empty state -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">✧</div>
+                    <h3>Ready to analyze</h3>
+                    <p>
+                        Your prompt results will appear here
+                        after you click Check Prompt.
+                    </p>
+                </div>
+
+                <!-- Analysis results are hidden initially -->
+                <div id="analysisResults" hidden>
+
+                    <div class="score-panel">
+
+                        <div class="score-label">YOUR PROMPT SCORE</div>
+
+                        <div class="score-display">
+                            <span id="totalScore">0</span>
+                            <span class="score-total">/100</span>
+                        </div>
+
+                        <div id="rating" class="rating">
+                            Needs Improvement
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                id="progressBar"
+                                class="progress-bar"
+                            ></div>
+                        </div>
+
+                        <div class="progress-caption">
+                            <span>Prompt completeness</span>
+                            <span id="progressLabel">0%</span>
+                        </div>
+
+                    </div>
+
+                    <div class="component-section">
+
+                        <div class="subheading">
+                            <h3>Component checklist</h3>
+                            <span id="componentCount">0/5</span>
+                        </div>
+
+                        <div id="componentList" class="component-list">
+                        </div>
+
+                    </div>
+
+                    <div class="suggestion-section">
+
+                        <div class="subheading">
+                            <h3>How to improve</h3>
+                        </div>
+
+                        <div id="suggestionList">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="info-card">
+            <div class="info-icon">💡</div>
+
+            <div>
+                <h3>What makes a good prompt?</h3>
+                <p>
+                    A strong prompt includes a role, task, context,
+                    constraints, and a clear output format.
+                    Each component contributes 20 marks to your score.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p>AI Prompt Quality Checker</p>
+            <span>Built for students • Learn by improving</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
